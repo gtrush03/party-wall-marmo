@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Party Wall — A visual taxonomy of attached dwellings</title>
+<meta name="description" content="Row houses, terraces, party walls, nagaya, hutongs, co-ops. An infographic essay on housing that shares a wall.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="Party Wall">
+<meta property="og:description" content="An infographic essay on connected housing.">
+<meta property="og:image" content="/favicon.svg">
+<meta property="og:type" content="article">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400,30;9..144,500,30;9..144,600,30&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg0:#f3ece1;
+  --bg1:#f9f5f0;
+  --bg2:#fffefe;
+  --ink0:#1c1a17;
+  --ink1:#3c3a35;
+  --ink-mute:#7d7972;
+  --line:#d3cdc3;
+  --line-strong:#b3ada4;
+  --accent:#b8442a;
+  --accent-soft:#dba998;
+  --display:'Fraunces',Georgia,serif;
+  --body:'Inter','Söhne',-apple-system,system-ui,sans-serif;
+  --mono:'JetBrains Mono','SF Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg0);color:var(--ink0);
+  font-family:var(--body);
+  font-size:clamp(15px,.4vw + 13px,17px);line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  background-image:
+    linear-gradient(to right, rgba(28,26,23,.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28,26,23,.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,32px)}
+.narrow{max-width:680px;margin:0 auto;padding:0 clamp(20px,4vw,32px)}
+.eyebrow{
+  display:inline-block;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);
+  padding:6px 0;
+  border-top:1px solid var(--accent);
+  margin-bottom:18px;
+}
+.rule{height:1px;background:var(--line);width:100%;margin:0}
+.rule-strong{height:1px;background:var(--ink0);width:100%}
+.smallcap{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute)}
+
+/* ─────── NAV ─────── */
+nav{
+  position:sticky;top:0;left:0;right:0;z-index:50;
+  padding:14px clamp(20px,4vw,32px);
+  display:flex;justify-content:space-between;align-items:center;
+  background:color-mix(in srgb,var(--bg0) 92%,transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+nav .brand{
+  font-family:var(--display);font-weight:500;font-style:italic;
+  color:var(--ink0);text-decoration:none;font-size:18px;letter-spacing:-.01em;
+  display:flex;align-items:center;gap:10px;
+}
+nav .brand .mark{
+  width:14px;height:14px;background:var(--accent);
+  display:inline-block;
+}
+nav .nav-meta{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute)}
+nav .nav-links{display:flex;gap:22px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+nav .nav-links a{color:var(--ink1);text-decoration:none}
+nav .nav-links a:hover{color:var(--accent)}
+@media (max-width:720px){nav .nav-links{display:none}}
+
+/* ─────── HERO ─────── */
+.hero{
+  padding:80px 0 40px;
+  position:relative;
+}
+.hero .kicker-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid var(--ink0);
+  padding-bottom:10px;margin-bottom:60px;
+  flex-wrap:wrap;gap:12px;
+}
+.hero .kicker-row .l{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink0)}
+.hero .kicker-row .r{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute)}
+.hero h1{
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(54px,10.5vw,148px);line-height:.92;letter-spacing:-.035em;
+  font-feature-settings:"ss01","ss02";
+  max-width:14ch;
+}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:400}
+.hero .lede{
+  margin-top:42px;max-width:60ch;
+  font-size:clamp(18px,1vw + 14px,22px);line-height:1.55;color:var(--ink1);
+}
+.hero .lede em{font-family:var(--display);font-style:italic;color:var(--accent);font-weight:500}
+.hero .ctas{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  min-height:48px;padding:0 20px;
+  border-radius:0;font-weight:500;font-size:14px;
+  font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;transition:transform .2s ease,background .2s ease;
+}
+.btn-primary{background:var(--accent);color:var(--bg2)}
+.btn-primary:hover{transform:translateY(-1px);background:var(--ink0)}
+.btn-secondary{background:transparent;color:var(--ink0);border:1px solid var(--ink0)}
+.btn-secondary:hover{background:var(--ink0);color:var(--bg0)}
+
+/* ─────── HERO SVG ─────── */
+.hero-art{
+  margin-top:60px;
+  border-top:1px solid var(--ink0);border-bottom:1px solid var(--ink0);
+  padding:24px 0;
+  position:relative;
+}
+.hero-art svg{display:block;width:100%;height:auto;max-height:380px}
+.hero-art .label{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute)}
+.hero-art .label.l1{top:4px;left:0}
+.hero-art .label.l2{bottom:4px;right:0}
+
+/* ─────── SECTIONS ─────── */
+section.composed{padding:clamp(80px,12vw,140px) 0;position:relative}
+section.composed h2{
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(34px,5.5vw,68px);line-height:1.02;letter-spacing:-.025em;
+  margin-bottom:30px;max-width:18ch;
+}
+section.composed h2 em{font-style:italic;color:var(--accent)}
+section.composed p{color:var(--ink1);max-width:62ch}
+section.composed p + p{margin-top:22px}
+
+/* premise / manifesto */
+.composed-manifesto{border-top:1px solid var(--line)}
+.composed-manifesto p:first-of-type::first-letter{
+  font-family:var(--display);font-size:5em;float:left;line-height:.82;padding:6px 14px 0 0;color:var(--accent);font-style:italic;font-weight:500;
+}
+
+/* three pillars */
+.pillars{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:1px solid var(--ink0);border-bottom:1px solid var(--ink0);
+  margin-top:36px;
+}
+.pillar{
+  padding:36px 24px;
+  border-right:1px solid var(--line);
+  position:relative;
+}
+.pillar:last-child{border-right:none}
+.pillar .num{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:block}
+.pillar h3{font-family:var(--display);font-weight:500;font-style:italic;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;margin-bottom:14px}
+.pillar p{color:var(--ink1);font-size:15px;line-height:1.55}
+.pillar svg{display:block;width:100%;height:120px;margin-bottom:20px}
+@media (max-width:760px){
+  .pillars{grid-template-columns:1fr;border-bottom:1px solid var(--ink0)}
+  .pillar{border-right:none;border-bottom:1px solid var(--line)}
+  .pillar:last-child{border-bottom:none}
+}
+
+/* gallery / typology */
+.typology-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:1px solid var(--ink0);
+}
+.typo{
+  padding:28px 22px 32px;
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;gap:14px;
+  background:var(--bg1);
+}
+.typo:nth-child(3n){border-right:none}
+.typo .typo-svg{aspect-ratio:4/3;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:14px}
+.typo .typo-svg svg{width:100%;height:100%}
+.typo .typo-num{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.typo h3{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.01em;line-height:1.1}
+.typo .typo-origin{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-mute);text-transform:uppercase}
+.typo .typo-meta{display:flex;gap:14px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}
+.typo .typo-meta .m{font-size:12px;line-height:1.4;color:var(--ink1)}
+.typo .typo-meta .m b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);font-weight:400;margin-bottom:3px}
+.typo p.note{font-size:13px;line-height:1.5;color:var(--ink1);margin-top:auto}
+@media (max-width:900px){.typology-grid{grid-template-columns:repeat(2,1fr)} .typo:nth-child(3n){border-right:1px solid var(--line)} .typo:nth-child(2n){border-right:none}}
+@media (max-width:540px){.typology-grid{grid-template-columns:1fr} .typo{border-right:none}}
+
+/* spec table + cutaway */
+.composed-spec{background:var(--bg1);border-top:1px solid var(--ink0);border-bottom:1px solid var(--ink0)}
+.spec-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;margin-top:36px;align-items:start}
+@media (max-width:880px){.spec-layout{grid-template-columns:1fr}}
+.spec-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+.spec-table tr{border-top:1px solid var(--line)}
+.spec-table tr:last-child{border-bottom:1px solid var(--line)}
+.spec-table td{padding:14px 0;vertical-align:top;color:var(--ink1)}
+.spec-table td:first-child{font-weight:400;letter-spacing:.04em;color:var(--ink-mute);width:48%;padding-right:18px}
+.spec-table td:last-child{color:var(--ink0)}
+.spec-table .accent{color:var(--accent)}
+.cutaway{border:1px solid var(--ink0);background:var(--bg2);padding:22px;position:relative}
+.cutaway svg{display:block;width:100%;height:auto}
+.cutaway .cap{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);text-align:center}
+
+/* timeline */
+.timeline{
+  margin-top:48px;position:relative;padding-left:0;
+  border-top:1px solid var(--ink0);
+}
+.tl{
+  display:grid;grid-template-columns:120px 1fr;gap:24px;
+  padding:24px 0;
+  border-bottom:1px solid var(--line);
+  align-items:baseline;
+}
+.tl .y{font-family:var(--mono);font-size:14px;letter-spacing:.05em;color:var(--accent);font-weight:400}
+.tl .e{font-family:var(--display);font-size:clamp(18px,2vw,22px);line-height:1.4;color:var(--ink0);font-weight:500}
+.tl .e em{font-style:italic;color:var(--ink1);font-weight:400;font-size:.9em}
+@media (max-width:600px){.tl{grid-template-columns:90px 1fr;gap:14px}}
+
+/* pull quote / law */
+.composed-law{border-top:1px solid var(--ink0)}
+.law-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center;margin-top:30px}
+@media (max-width:840px){.law-grid{grid-template-columns:1fr}}
+.law-grid .img{border:1px solid var(--line);background:var(--bg2);aspect-ratio:1/1;padding:30px}
+.law-grid .img svg{width:100%;height:100%}
+.law-grid blockquote{
+  font-family:var(--display);font-style:italic;font-weight:500;
+  font-size:clamp(26px,3.6vw,42px);line-height:1.18;letter-spacing:-.018em;
+}
+.law-grid blockquote::before{content:"\201C";color:var(--accent);font-size:1.6em;display:block;line-height:.5;margin-bottom:-.1em}
+.law-grid blockquote em{font-style:normal;color:var(--accent)}
+.law-grid cite{display:block;margin-top:26px;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute)}
+
+/* stats */
+.composed-stat{background:var(--ink0);color:var(--bg0)}
+.composed-stat .eyebrow{color:var(--accent-soft);border-color:var(--accent-soft)}
+.composed-stat h2{color:var(--bg0)}
+.composed-stat h2 em{color:var(--accent-soft)}
+.composed-stat p{color:#c4beb4}
+.stat-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;
+  border-top:1px solid #444036;
+}
+.stat{
+  padding:36px 22px;border-right:1px solid #444036;
+  display:flex;flex-direction:column;gap:10px;
+}
+.stat:last-child{border-right:none}
+.stat .v{font-family:var(--display);font-weight:500;font-size:clamp(48px,7vw,84px);line-height:.95;letter-spacing:-.02em;color:var(--accent-soft)}
+.stat .v em{font-style:italic}
+.stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9e988e}
+.stat .n{font-size:13px;line-height:1.55;color:#c4beb4;max-width:34ch}
+@media (max-width:760px){.stat-grid{grid-template-columns:1fr} .stat{border-right:none;border-bottom:1px solid #444036} .stat:last-child{border-bottom:none}}
+
+/* CTA */
+.composed-cta{border-top:1px solid var(--line);text-align:left}
+.cta-row{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:36px;flex-wrap:wrap;
+  border-top:1px solid var(--ink0);padding-top:36px;margin-top:36px;
+}
+.cta-row .left{max-width:46ch}
+.cta-row .left h2{margin-bottom:18px}
+.cta-row .right{display:flex;gap:14px;flex-wrap:wrap}
+
+/* FOOTER */
+footer{border-top:1px solid var(--ink0);padding:36px 0;background:var(--bg0)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer .made{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute)}
+footer .made b{color:var(--accent);font-weight:400}
+footer .links{display:flex;gap:22px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+footer .links a{color:var(--ink1);text-decoration:none}
+footer .links a:hover{color:var(--accent)}
+
+/* Animations — respect prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference){
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.in{opacity:1;transform:translateY(0)}
+}
+
+/* Section anchors offset for sticky nav */
+[id]{scroll-margin-top:72px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand"><span class="mark"></span>Party Wall</a>
+  <div class="nav-links">
+    <a href="#typologies">Typology</a>
+    <a href="#law">Law</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#numbers">Numbers</a>
+  </div>
+  <span class="nav-meta">Fig. 01 · 2026</span>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker-row">
+      <span class="l">An infographic essay · On connected housing</span>
+      <span class="r">Drawn for @marmo · 2026‑05‑18</span>
+    </div>
+
+    <h1>the <em>party wall</em><br>is the city.</h1>
+
+    <p class="lede">
+      Row houses, terraces, <em>nagaya</em>, hutongs, courtyards, co‑ops — a visual taxonomy of dwellings that share a wall, a stair, a roof, or a lot line. We live <em>atomically close</em>, but the ideal is separation. This is a tour of the seam.
+    </p>
+
+    <div class="ctas">
+      <a href="#typologies" class="btn btn-primary">Begin the scroll →</a>
+      <a href="#law" class="btn btn-secondary">Jump to party‑wall law</a>
+    </div>
+
+    <div class="hero-art" aria-label="Elevation drawing of a row of attached townhouses, with party walls marked in terracotta">
+      <span class="label l1">Fig. 01 — Elevation, row of attached dwellings</span>
+      <span class="label l2">▮ shared wall</span>
+      <svg viewBox="0 0 1400 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <!-- ground line -->
+        <line x1="0" y1="265" x2="1400" y2="265" stroke="#1c1a17" stroke-width="1.5"/>
+        <!-- 7 houses -->
+        <g stroke="#1c1a17" stroke-width="1" fill="none" stroke-linejoin="miter">
+          <!-- house 1 -->
+          <g transform="translate(10,0)">
+            <!-- stoop -->
+            <path d="M 0 240 L 0 220 L 28 220 L 28 265"/>
+            <path d="M 0 230 L 28 230"/>
+            <!-- main facade -->
+            <rect x="28" y="60" width="160" height="205"/>
+            <!-- cornice -->
+            <line x1="28" y1="76" x2="188" y2="76"/>
+            <line x1="28" y1="84" x2="188" y2="84"/>
+            <!-- floors -->
+            <line x1="28" y1="140" x2="188" y2="140"/>
+            <line x1="28" y1="195" x2="188" y2="195"/>
+            <!-- windows row 1 (parlor) -->
+            <rect x="50" y="100" width="40" height="34"/>
+            <rect x="120" y="100" width="40" height="34"/>
+            <!-- windows row 2 -->
+            <rect x="50" y="155" width="40" height="34"/>
+            <rect x="120" y="155" width="40" height="34"/>
+            <!-- windows row 3 / doorway -->
+            <rect x="50" y="210" width="40" height="34"/>
+            <rect x="120" y="210" width="40" height="34"/>
+            <!-- door -->
+            <rect x="6" y="200" width="22" height="40"/>
+          </g>
+          <!-- house 2 (slightly taller) -->
+          <g transform="translate(198,-10)">
+            <path d="M 0 250 L 0 230 L 28 230 L 28 275"/>
+            <path d="M 0 240 L 28 240"/>
+            <rect x="28" y="50" width="160" height="225"/>
+            <line x1="28" y1="68" x2="188" y2="68"/>
+            <line x1="28" y1="76" x2="188" y2="76"/>
+            <line x1="28" y1="138" x2="188" y2="138"/>
+            <line x1="28" y1="200" x2="188" y2="200"/>
+            <rect x="50" y="92" width="40" height="38"/>
+            <rect x="120" y="92" width="40" height="38"/>
+            <rect x="50" y="152" width="40" height="38"/>
+            <rect x="120" y="152" width="40" height="38"/>
+            <rect x="50" y="214" width="40" height="38"/>
+            <rect x="120" y="214" width="40" height="38"/>
+            <rect x="6" y="208" width="22" height="44"/>
+          </g>
+          <!-- house 3 -->
+          <g transform="translate(394,0)">
+            <path d="M 0 240 L 0 220 L 28 220 L 28 265"/>
+            <path d="M 0 230 L 28 230"/>
+            <rect x="28" y="60" width="160" height="205"/>
+            <line x1="28" y1="76" x2="188" y2="76"/>
+            <line x1="28" y1="84" x2="188" y2="84"/>
+            <line x1="28" y1="140" x2="188" y2="140"/>
+            <line x1="28" y1="195" x2="188" y2="195"/>
+            <rect x="50" y="100" width="40" height="34"/>
+            <rect x="120" y="100" width="40" height="34"/>
+            <rect x="50" y="155" width="40" height="34"/>
+            <rect x="120" y="155" width="40" height="34"/>
+            <rect x="50" y="210" width="40" height="34"/>
+            <rect x="120" y="210" width="40" height="34"/>
+            <rect x="6" y="200" width="22" height="40"/>
+          </g>
+          <!-- house 4 (with mansard) -->
+          <g transform="translate(590,-6)">
+            <path d="M 0 246 L 0 226 L 28 226 L 28 271"/>
+            <path d="M 0 236 L 28 236"/>
+            <rect x="28" y="56" width="160" height="215"/>
+            <!-- mansard -->
+            <path d="M 28 56 L 56 36 L 160 36 L 188 56"/>
+            <rect x="80" y="42" width="22" height="14"/>
+            <rect x="118" y="42" width="22" height="14"/>
+            <line x1="28" y1="72" x2="188" y2="72"/>
+            <line x1="28" y1="138" x2="188" y2="138"/>
+            <line x1="28" y1="200" x2="188" y2="200"/>
+            <rect x="50" y="92" width="40" height="36"/>
+            <rect x="120" y="92" width="40" height="36"/>
+            <rect x="50" y="152" width="40" height="36"/>
+            <rect x="120" y="152" width="40" height="36"/>
+            <rect x="50" y="214" width="40" height="36"/>
+            <rect x="120" y="214" width="40" height="36"/>
+            <rect x="6" y="204" width="22" height="42"/>
+          </g>
+          <!-- house 5 -->
+          <g transform="translate(786,0)">
+            <path d="M 0 240 L 0 220 L 28 220 L 28 265"/>
+            <path d="M 0 230 L 28 230"/>
+            <rect x="28" y="60" width="160" height="205"/>
+            <line x1="28" y1="76" x2="188" y2="76"/>
+            <line x1="28" y1="84" x2="188" y2="84"/>
+            <line x1="28" y1="140" x2="188" y2="140"/>
+            <line x1="28" y1="195" x2="188" y2="195"/>
+            <rect x="50" y="100" width="40" height="34"/>
+            <rect x="120" y="100" width="40" height="34"/>
+            <rect x="50" y="155" width="40" height="34"/>
+            <rect x="120" y="155" width="40" height="34"/>
+            <rect x="50" y="210" width="40" height="34"/>
+            <rect x="120" y="210" width="40" height="34"/>
+            <rect x="6" y="200" width="22" height="40"/>
+          </g>
+          <!-- house 6 (taller) -->
+          <g transform="translate(982,-12)">
+            <path d="M 0 252 L 0 232 L 28 232 L 28 277"/>
+            <path d="M 0 242 L 28 242"/>
+            <rect x="28" y="46" width="160" height="231"/>
+            <line x1="28" y1="62" x2="188" y2="62"/>
+            <line x1="28" y1="70" x2="188" y2="70"/>
+            <line x1="28" y1="134" x2="188" y2="134"/>
+            <line x1="28" y1="200" x2="188" y2="200"/>
+            <rect x="50" y="86" width="40" height="40"/>
+            <rect x="120" y="86" width="40" height="40"/>
+            <rect x="50" y="150" width="40" height="40"/>
+            <rect x="120" y="150" width="40" height="40"/>
+            <rect x="50" y="216" width="40" height="40"/>
+            <rect x="120" y="216" width="40" height="40"/>
+            <rect x="6" y="210" width="22" height="46"/>
+          </g>
+          <!-- house 7 -->
+          <g transform="translate(1178,0)">
+            <path d="M 0 240 L 0 220 L 28 220 L 28 265"/>
+            <path d="M 0 230 L 28 230"/>
+            <rect x="28" y="60" width="160" height="205"/>
+            <line x1="28" y1="76" x2="188" y2="76"/>
+            <line x1="28" y1="84" x2="188" y2="84"/>
+            <line x1="28" y1="140" x2="188" y2="140"/>
+            <line x1="28" y1="195" x2="188" y2="195"/>
+            <rect x="50" y="100" width="40" height="34"/>
+            <rect x="120" y="100" width="40" height="34"/>
+            <rect x="50" y="155" width="40" height="34"/>
+            <rect x="120" y="155" width="40" height="34"/>
+            <rect x="50" y="210" width="40" height="34"/>
+            <rect x="120" y="210" width="40" height="34"/>
+            <rect x="6" y="200" width="22" height="40"/>
+          </g>
+        </g>
+        <!-- party walls in terracotta -->
+        <g stroke="#b8442a" stroke-width="3" stroke-linecap="square">
+          <line x1="198" y1="40" x2="198" y2="265"/>
+          <line x1="394" y1="40" x2="394" y2="265"/>
+          <line x1="590" y1="34" x2="590" y2="265"/>
+          <line x1="786" y1="40" x2="786" y2="265"/>
+          <line x1="982" y1="28" x2="982" y2="265"/>
+          <line x1="1178" y1="40" x2="1178" y2="265"/>
+        </g>
+        <!-- subtle accent bars at top -->
+        <g fill="#b8442a">
+          <rect x="195" y="34" width="6" height="6"/>
+          <rect x="391" y="34" width="6" height="6"/>
+          <rect x="587" y="28" width="6" height="6"/>
+          <rect x="783" y="34" width="6" height="6"/>
+          <rect x="979" y="22" width="6" height="6"/>
+          <rect x="1175" y="34" width="6" height="6"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── PREMISE / MANIFESTO ───────────── -->
+<section class="composed composed-manifesto" id="premise">
+  <div class="narrow">
+    <span class="eyebrow">Premise</span>
+    <h2>Atomically close, <em>ideologically apart.</em></h2>
+    <p>In New York, the ideal is separation. The reality is a shared wall, a lot line window, a stair that climbs through somebody else's ceiling.</p>
+    <p>Think of the subatomic — particles bound inside a nucleus, orbiting in formal isolation while occupying the same vanishingly small room. That is a row of brownstones. That is a tenement block. That is a co‑op.</p>
+    <p>This site is a visual taxonomy of housing that <em>admits the connection</em>: row, terrace, party‑walled, shared, stacked, courtyarded. The seam, drawn six ways.</p>
+  </div>
+</section>
+
+<!-- ───────────── THREE PILLARS ───────────── -->
+<section class="composed composed-pillars" id="framework">
+  <div class="wrap">
+    <span class="eyebrow">Framework</span>
+    <h2>Three ways houses <em>touch.</em></h2>
+    <p style="max-width:62ch;color:var(--ink1)">Connection between dwellings resolves to one of three structural arguments. Each generates a different politics, a different floor plan, a different lawsuit.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="num">I — Wall</span>
+        <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" stroke="#1c1a17" fill="none" stroke-width="1">
+          <rect x="20" y="20" width="80" height="90"/>
+          <rect x="120" y="20" width="80" height="90"/>
+          <line x1="100" y1="14" x2="100" y2="116" stroke="#b8442a" stroke-width="4"/>
+          <line x1="120" y1="14" x2="120" y2="116" stroke="#b8442a" stroke-width="4"/>
+          <line x1="35" y1="45" x2="85" y2="45"/>
+          <line x1="35" y1="70" x2="85" y2="70"/>
+          <line x1="135" y1="45" x2="185" y2="45"/>
+          <line x1="135" y1="70" x2="185" y2="70"/>
+        </svg>
+        <h3>Wall.</h3>
+        <p>A single masonry plane shared between two dwellings. Load‑bearing, fire‑rated, legally fraught. <em>The party wall.</em></p>
+      </div>
+      <div class="pillar">
+        <span class="num">II — Lot</span>
+        <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" stroke="#1c1a17" fill="none" stroke-width="1">
+          <rect x="10" y="40" width="40" height="70"/>
+          <rect x="50" y="40" width="40" height="70"/>
+          <rect x="90" y="40" width="40" height="70"/>
+          <rect x="130" y="40" width="40" height="70"/>
+          <rect x="170" y="40" width="40" height="70"/>
+          <line x1="10" y1="30" x2="210" y2="30" stroke="#1c1a17" stroke-width="1.5"/>
+          <line x1="50" y1="40" x2="50" y2="110" stroke="#b8442a" stroke-width="2"/>
+          <line x1="90" y1="40" x2="90" y2="110" stroke="#b8442a" stroke-width="2"/>
+          <line x1="130" y1="40" x2="130" y2="110" stroke="#b8442a" stroke-width="2"/>
+          <line x1="170" y1="40" x2="170" y2="110" stroke="#b8442a" stroke-width="2"/>
+        </svg>
+        <h3>Lot.</h3>
+        <p>Continuous footprint, continuous façade, continuous cornice — but discrete title. <em>The row, the terrace, the nagaya.</em></p>
+      </div>
+      <div class="pillar">
+        <span class="num">III — Stack</span>
+        <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" stroke="#1c1a17" fill="none" stroke-width="1">
+          <rect x="60" y="14" width="100" height="100"/>
+          <line x1="60" y1="40" x2="160" y2="40"/>
+          <line x1="60" y1="62" x2="160" y2="62"/>
+          <line x1="60" y1="84" x2="160" y2="84"/>
+          <line x1="110" y1="14" x2="110" y2="114" stroke="#b8442a" stroke-width="2" stroke-dasharray="3 3"/>
+          <rect x="70" y="20" width="32" height="14"/>
+          <rect x="118" y="20" width="32" height="14"/>
+          <rect x="70" y="44" width="32" height="14"/>
+          <rect x="118" y="44" width="32" height="14"/>
+          <rect x="70" y="66" width="32" height="14"/>
+          <rect x="118" y="66" width="32" height="14"/>
+          <rect x="70" y="90" width="32" height="14"/>
+          <rect x="118" y="90" width="32" height="14"/>
+        </svg>
+        <h3>Roof &amp; stair.</h3>
+        <p>Vertical sharing: tenements, walk‑ups, co‑ops, condos. <em>One front door, many lives.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── TYPOLOGY GALLERY ───────────── -->
+<section class="composed composed-gallery" id="typologies" style="background:var(--bg1);border-top:1px solid var(--ink0);border-bottom:1px solid var(--ink0)">
+  <div class="wrap">
+    <span class="eyebrow">Typology I — The Row</span>
+    <h2>A taxonomy of <em>attached dwellings.</em></h2>
+    <p style="max-width:62ch;color:var(--ink1)">Six canonical forms, drawn in plan and elevation. Each shares at least one wall with its neighbor. Each negotiates privacy through depth, not distance.</p>
+    <div class="typology-grid">
+
+      <article class="typo">
+        <span class="typo-num">№ I</span>
+        <div class="typo-svg" aria-hidden="true">
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" stroke="#1c1a17" fill="none" stroke-width="1">
+            <!-- stoop + brownstone -->
+            <path d="M 8 142 L 8 124 L 34 124 L 34 145"/>
+            <path d="M 8 132 L 34 132"/>
+            <rect x="34" y="34" width="58" height="111"/>
+            <line x1="34" y1="44" x2="92" y2="44"/>
+            <line x1="34" y1="49" x2="92" y2="49"/>
+            <line x1="34" y1="75" x2="92" y2="75"/>
+            <line x1="34" y1="106" x2="92" y2="106"/>
+            <rect x="44" y="56" width="16" height="16"/>
+            <rect x="68" y="56" width="16" height="16"/>
+            <rect x="44" y="84" width="16" height="18"/>
+            <rect x="68" y="84" width="16" height="18"/>
+            <rect x="44" y="116" width="16" height="22"/>
+            <rect x="68" y="116" width="16" height="22"/>
+            <rect x="14" y="112" width="14" height="22"/>
+            <!-- second house -->
+            <rect x="98" y="34" width="58" height="111"/>
+            <line x1="98" y1="44" x2="156" y2="44"/>
+            <line x1="98" y1="75" x2="156" y2="75"/>
+            <line x1="98" y1="106" x2="156" y2="106"/>
+            <rect x="108" y="56" width="16" height="16"/>
+            <rect x="132" y="56" width="16" height="16"/>
+            <rect x="108" y="84" width="16" height="18"/>
+            <rect x="132" y="84" width="16" height="18"/>
+            <rect x="108" y="116" width="16" height="22"/>
+            <rect x="132" y="116" width="16" height="22"/>
+            <!-- ground -->
+            <line x1="0" y1="145" x2="200" y2="145" stroke-width="1.4"/>
+            <!-- party wall -->
+            <line x1="95" y1="20" x2="95" y2="145" stroke="#b8442a" stroke-width="3"/>
+            <line x1="156" y1="34" x2="156" y2="145" stroke="#b8442a" stroke-width="2" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+        <h3>Brownstone Row</h3>
+        <span class="typo-origin">New York · 19th c.</span>
+        <div class="typo-meta">
+          <span class="m"><b>Shared</b>two party walls</span>
+          <span class="m"><b>Lot</b>20×100 ft</span>
+        </div>
+        <p class="note">The stoop offsets the parlor floor from the street — a half‑level retreat above the servant's entrance.</p>
+      </article>
+
+      <article class="typo">
+        <span class="typo-num">№ II</span>
+        <div class="typo-svg" aria-hidden="true">
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" stroke="#1c1a17" fill="none" stroke-width="1">
+            <!-- unified Georgian terrace -->
+            <rect x="10" y="32" width="180" height="113"/>
+            <!-- cornice -->
+            <line x1="10" y1="42" x2="190" y2="42"/>
+            <line x1="10" y1="46" x2="190" y2="46"/>
+            <!-- floor lines -->
+            <line x1="10" y1="78" x2="190" y2="78"/>
+            <line x1="10" y1="108" x2="190" y2="108"/>
+            <!-- 4 houses worth of windows -->
+            <g>
+              <rect x="20" y="56" width="14" height="14"/>
+              <rect x="40" y="56" width="14" height="14"/>
+              <rect x="58" y="56" width="14" height="14"/>
+              <rect x="78" y="56" width="14" height="14"/>
+              <rect x="108" y="56" width="14" height="14"/>
+              <rect x="128" y="56" width="14" height="14"/>
+              <rect x="146" y="56" width="14" height="14"/>
+              <rect x="166" y="56" width="14" height="14"/>
+              <rect x="20" y="86" width="14" height="14"/>
+              <rect x="40" y="86" width="14" height="14"/>
+              <rect x="58" y="86" width="14" height="14"/>
+              <rect x="78" y="86" width="14" height="14"/>
+              <rect x="108" y="86" width="14" height="14"/>
+              <rect x="128" y="86" width="14" height="14"/>
+              <rect x="146" y="86" width="14" height="14"/>
+              <rect x="166" y="86" width="14" height="14"/>
+              <!-- doors -->
+              <rect x="30" y="120" width="14" height="22"/>
+              <rect x="66" y="120" width="14" height="22"/>
+              <rect x="118" y="120" width="14" height="22"/>
+              <rect x="154" y="120" width="14" height="22"/>
+            </g>
+            <line x1="0" y1="145" x2="200" y2="145" stroke-width="1.4"/>
+            <line x1="55" y1="32" x2="55" y2="145" stroke="#b8442a" stroke-width="2"/>
+            <line x1="100" y1="32" x2="100" y2="145" stroke="#b8442a" stroke-width="2"/>
+            <line x1="143" y1="32" x2="143" y2="145" stroke="#b8442a" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>London Terrace</h3>
+        <span class="typo-origin">Bath · Bloomsbury · 18th c.</span>
+        <div class="typo-meta">
+          <span class="m"><b>Shared</b>two party walls</span>
+          <span class="m"><b>Façade</b>unified, classical</span>
+        </div>
+        <p class="note">Single façade, plural freeholds. The terrace pretends to be one building so the street reads as one room.</p>
+      </article>
+
+      <article class="typo">
+        <span class="typo-num">№ III</span>
+        <div class="typo-svg" aria-hidden="true">
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" stroke="#1c1a17" fill="none" stroke-width="1">
+            <!-- narrow tall canal house -->
+            <g transform="translate(20,0)">
+              <rect x="0" y="14" width="42" height="131"/>
+              <!-- bell gable -->
+              <path d="M 0 14 L 8 4 L 34 4 L 42 14"/>
+              <!-- hoisting beam -->
+              <line x1="14" y1="4" x2="14" y2="-4"/>
+              <line x1="10" y1="-4" x2="18" y2="-4"/>
+              <!-- windows -->
+              <rect x="8" y="20" width="26" height="16"/>
+              <rect x="8" y="44" width="26" height="18"/>
+              <rect x="8" y="70" width="26" height="18"/>
+              <rect x="8" y="96" width="26" height="18"/>
+              <rect x="13" y="122" width="16" height="22"/>
+            </g>
+            <g transform="translate(70,2)">
+              <rect x="0" y="14" width="42" height="129"/>
+              <path d="M 0 14 L 8 4 L 34 4 L 42 14"/>
+              <line x1="14" y1="4" x2="14" y2="-4"/>
+              <line x1="10" y1="-4" x2="18" y2="-4"/>
+              <rect x="8" y="20" width="26" height="16"/>
+              <rect x="8" y="44" width="26" height="18"/>
+              <rect x="8" y="70" width="26" height="18"/>
+              <rect x="8" y="96" width="26" height="18"/>
+              <rect x="13" y="122" width="16" height="22"/>
+            </g>
+            <g transform="translate(120,-4)">
+              <rect x="0" y="14" width="42" height="135"/>
+              <path d="M 0 14 L 8 4 L 34 4 L 42 14"/>
+              <line x1="14" y1="4" x2="14" y2="-4"/>
+              <line x1="10" y1="-4" x2="18" y2="-4"/>
+              <rect x="8" y="20" width="26" height="16"/>
+              <rect x="8" y="44" width="26" height="18"/>
+              <rect x="8" y="70" width="26" height="18"/>
+              <rect x="8" y="96" width="26" height="18"/>
+              <rect x="13" y="122" width="16" height="22"/>
+            </g>
+            <line x1="0" y1="145" x2="200" y2="145" stroke-width="1.4"/>
+            <line x1="63" y1="0" x2="63" y2="145" stroke="#b8442a" stroke-width="3"/>
+            <line x1="115" y1="0" x2="115" y2="145" stroke="#b8442a" stroke-width="3"/>
+          </svg>
+        </div>
+        <h3>Canal House</h3>
+        <span class="typo-origin">Amsterdam · 17th c.</span>
+        <div class="typo-meta">
+          <span class="m"><b>Shared</b>two party walls</span>
+          <span class="m"><b>Lot</b>narrow &amp; deep</span>
+        </div>
+        <p class="note">Tax was assessed on canal frontage, so the lot went narrow and the plan went deep. A hoist beam in the gable swung furniture upstairs.</p>
+      </article>
+
+      <article class="typo">
+        <span class="typo-num">№ IV</span>
+        <div class="typo-svg" aria-hidden="true">
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" stroke="#1c1a17" fill="none" stroke-width="1">
+            <!-- low single-story timber row -->
+            <line x1="0" y1="145" x2="200" y2="145" stroke-width="1.4"/>
+            <g>
+              <rect x="6" y="68" width="36" height="77"/>
+              <path d="M 6 68 L 24 50 L 42 68"/>
+              <rect x="14" y="80" width="20" height="20"/>
+              <rect x="14" y="108" width="20" height="28"/>
+              <rect x="46" y="68" width="36" height="77"/>
+              <path d="M 46 68 L 64 50 L 82 68"/>
+              <rect x="54" y="80" width="20" height="20"/>
+              <rect x="54" y="108" width="20" height="28"/>
+              <rect x="86" y="68" width="36" height="77"/>
+              <path d="M 86 68 L 104 50 L 122 68"/>
+              <rect x="94" y="80" width="20" height="20"/>
+              <rect x="94" y="108" width="20" height="28"/>
+              <rect x="126" y="68" width="36" height="77"/>
+              <path d="M 126 68 L 144 50 L 162 68"/>
+              <rect x="134" y="80" width="20" height="20"/>
+              <rect x="134" y="108" width="20" height="28"/>
+              <rect x="166" y="68" width="28" height="77"/>
+              <path d="M 166 68 L 180 50 L 194 68"/>
+              <rect x="172" y="80" width="16" height="20"/>
+              <rect x="172" y="108" width="16" height="28"/>
+            </g>
+            <!-- shared well -->
+            <circle cx="135" cy="138" r="3" fill="#b8442a" stroke="none"/>
+            <!-- timber party walls -->
+            <line x1="44" y1="46" x2="44" y2="145" stroke="#b8442a" stroke-width="2"/>
+            <line x1="84" y1="46" x2="84" y2="145" stroke="#b8442a" stroke-width="2"/>
+            <line x1="124" y1="46" x2="124" y2="145" stroke="#b8442a" stroke-width="2"/>
+            <line x1="164" y1="46" x2="164" y2="145" stroke="#b8442a" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>Nagaya 長屋</h3>
+        <span class="typo-origin">Edo · Tokyo · 17th – 19th c.</span>
+        <div class="typo-meta">
+          <span class="m"><b>Shared</b>two timber walls</span>
+          <span class="m"><b>Plan</b>one room deep</span>
+        </div>
+        <p class="note">Single‑story tenement row of merchants and artisans. Shared well, shared toilet, shared lane. The party wall was thin enough to overhear.</p>
+      </article>
+
+      <article class="typo">
+        <span class="typo-num">№ V</span>
+        <div class="typo-svg" aria-hidden="true">
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" stroke="#1c1a17" fill="none" stroke-width="1">
+            <!-- siheyuan: courtyard plan from above -->
+            <rect x="20" y="20" width="160" height="110"/>
+            <!-- north hall -->
+            <rect x="40" y="28" width="120" height="22"/>
+            <line x1="40" y1="40" x2="160" y2="40"/>
+            <!-- south gate house -->
+            <rect x="40" y="100" width="120" height="22"/>
+            <line x1="40" y1="112" x2="160" y2="112"/>
+            <rect x="92" y="100" width="16" height="22"/>
+            <!-- east -->
+            <rect x="20" y="50" width="22" height="50"/>
+            <line x1="32" y1="50" x2="32" y2="100"/>
+            <!-- west -->
+            <rect x="158" y="50" width="22" height="50"/>
+            <line x1="170" y1="50" x2="170" y2="100"/>
+            <!-- courtyard -->
+            <circle cx="100" cy="75" r="4" fill="#b8442a" stroke="none"/>
+            <!-- accent on walls facing in -->
+            <line x1="40" y1="50" x2="160" y2="50" stroke="#b8442a" stroke-width="2"/>
+            <line x1="40" y1="100" x2="160" y2="100" stroke="#b8442a" stroke-width="2"/>
+            <line x1="42" y1="50" x2="42" y2="100" stroke="#b8442a" stroke-width="2"/>
+            <line x1="158" y1="50" x2="158" y2="100" stroke="#b8442a" stroke-width="2"/>
+            <!-- crosshair label -->
+            <line x1="100" y1="68" x2="100" y2="82" stroke="#b8442a" stroke-width="0.6"/>
+            <line x1="93" y1="75" x2="107" y2="75" stroke="#b8442a" stroke-width="0.6"/>
+          </svg>
+        </div>
+        <h3>Siheyuan 四合院</h3>
+        <span class="typo-origin">Beijing · hutongs</span>
+        <div class="typo-meta">
+          <span class="m"><b>Shared</b>four walls, one court</span>
+          <span class="m"><b>Plan</b>introverted</span>
+        </div>
+        <p class="note">The siheyuan faces inward. The party wall is the city's outer skin; the family wall is the courtyard. Privacy is achieved by turning your back to the street.</p>
+      </article>
+
+      <article class="typo">
+        <span class="typo-num">№ VI</span>
+        <div class="typo-svg" aria-hidden="true">
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" stroke="#1c1a17" fill="none" stroke-width="1">
+            <!-- trinity: tall narrow 3-story -->
+            <g transform="translate(50,0)">
+              <rect x="0" y="14" width="38" height="131"/>
+              <line x1="0" y1="22" x2="38" y2="22"/>
+              <line x1="0" y1="56" x2="38" y2="56"/>
+              <line x1="0" y1="98" x2="38" y2="98"/>
+              <rect x="8" y="32" width="22" height="18"/>
+              <rect x="8" y="68" width="22" height="22"/>
+              <rect x="8" y="108" width="22" height="22"/>
+              <rect x="13" y="130" width="12" height="15"/>
+            </g>
+            <g transform="translate(100,0)">
+              <rect x="0" y="14" width="38" height="131"/>
+              <line x1="0" y1="22" x2="38" y2="22"/>
+              <line x1="0" y1="56" x2="38" y2="56"/>
+              <line x1="0" y1="98" x2="38" y2="98"/>
+              <rect x="8" y="32" width="22" height="18"/>
+              <rect x="8" y="68" width="22" height="22"/>
+              <rect x="8" y="108" width="22" height="22"/>
+              <rect x="13" y="130" width="12" height="15"/>
+            </g>
+            <!-- winder stair indication -->
+            <path d="M 60 132 Q 64 122 70 122 Q 76 122 78 130" stroke="#b8442a" stroke-width="1.2" fill="none"/>
+            <path d="M 60 102 Q 64 92 70 92 Q 76 92 78 100" stroke="#b8442a" stroke-width="1.2" fill="none"/>
+            <path d="M 60 70 Q 64 60 70 60 Q 76 60 78 68" stroke="#b8442a" stroke-width="1.2" fill="none"/>
+            <line x1="0" y1="145" x2="200" y2="145" stroke-width="1.4"/>
+            <line x1="93" y1="14" x2="93" y2="145" stroke="#b8442a" stroke-width="3"/>
+            <line x1="48" y1="14" x2="48" y2="145" stroke="#b8442a" stroke-width="3"/>
+          </svg>
+        </div>
+        <h3>Trinity House</h3>
+        <span class="typo-origin">Philadelphia · 18th c.</span>
+        <div class="typo-meta">
+          <span class="m"><b>Shared</b>two party walls</span>
+          <span class="m"><b>Stair</b>winder, tight</span>
+        </div>
+        <p class="note">One room per floor, three floors, one impossibly steep winder stair. So small the floors were named for the Trinity — kitchen, parlor, bedchamber.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── SPEC TABLE — what the seam actually is ───────────── -->
+<section class="composed composed-spec" id="seam">
+  <div class="wrap">
+    <span class="eyebrow">Typology II — The Lot Line</span>
+    <h2>What the seam <em>actually is.</em></h2>
+    <p style="max-width:62ch;color:var(--ink1)">The party wall is not a metaphor. It is a code‑defined object with a thickness, a fire rating, a legal owner, and a litigation history. In English law it dates back as far as the 11th century — formalized after the Great Fire of London in 1666.</p>
+
+    <div class="spec-layout">
+      <table class="spec-table" aria-label="Party wall specifications">
+        <tr><td>Typical thickness, brick</td><td>≈ 8 – 12 in. <span class="smallcap" style="color:var(--ink-mute)">(NYC row)</span></td></tr>
+        <tr><td>Earliest known regulation</td><td>London, <span class="accent">11th c.</span></td></tr>
+        <tr><td>Modern English statute</td><td>Party Wall etc. Act <span class="accent">1996</span></td></tr>
+        <tr><td>NYC ownership doctrine</td><td>tenancy in common</td></tr>
+        <tr><td>Boundary line</td><td>median plane of wall</td></tr>
+        <tr><td>Lot line window status</td><td>non‑conforming · closes when neighbor builds up</td></tr>
+        <tr><td>Function</td><td>load‑bearing · fire‑rated · acoustic</td></tr>
+        <tr><td>Continues</td><td>foundation → parapet</td></tr>
+        <tr><td>Litigation forum</td><td>state statute &amp; common law</td></tr>
+      </table>
+
+      <div class="cutaway" aria-label="Cutaway of a party wall between two row houses">
+        <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" stroke="#1c1a17" fill="none" stroke-width="1">
+          <!-- ground / foundation -->
+          <line x1="0" y1="340" x2="360" y2="340" stroke-width="1.4"/>
+          <rect x="100" y="296" width="160" height="46" fill="#f3ece1"/>
+          <line x1="100" y1="320" x2="260" y2="320"/>
+          <!-- wall -->
+          <rect x="160" y="20" width="40" height="280"/>
+          <!-- brick coursing -->
+          <g stroke="#1c1a17" stroke-width="0.6">
+            <line x1="160" y1="30" x2="200" y2="30"/>
+            <line x1="160" y1="42" x2="200" y2="42"/>
+            <line x1="160" y1="54" x2="200" y2="54"/>
+            <line x1="160" y1="66" x2="200" y2="66"/>
+            <line x1="160" y1="78" x2="200" y2="78"/>
+            <line x1="160" y1="90" x2="200" y2="90"/>
+            <line x1="160" y1="102" x2="200" y2="102"/>
+            <line x1="160" y1="114" x2="200" y2="114"/>
+            <line x1="160" y1="126" x2="200" y2="126"/>
+            <line x1="160" y1="138" x2="200" y2="138"/>
+            <line x1="160" y1="150" x2="200" y2="150"/>
+            <line x1="160" y1="162" x2="200" y2="162"/>
+            <line x1="160" y1="174" x2="200" y2="174"/>
+            <line x1="160" y1="186" x2="200" y2="186"/>
+            <line x1="160" y1="198" x2="200" y2="198"/>
+            <line x1="160" y1="210" x2="200" y2="210"/>
+            <line x1="160" y1="222" x2="200" y2="222"/>
+            <line x1="160" y1="234" x2="200" y2="234"/>
+            <line x1="160" y1="246" x2="200" y2="246"/>
+            <line x1="160" y1="258" x2="200" y2="258"/>
+            <line x1="160" y1="270" x2="200" y2="270"/>
+            <line x1="160" y1="282" x2="200" y2="282"/>
+            <!-- stagger -->
+            <line x1="180" y1="20" x2="180" y2="30"/>
+            <line x1="170" y1="30" x2="170" y2="42"/>
+            <line x1="190" y1="30" x2="190" y2="42"/>
+            <line x1="180" y1="42" x2="180" y2="54"/>
+            <line x1="170" y1="54" x2="170" y2="66"/>
+            <line x1="190" y1="54" x2="190" y2="66"/>
+            <line x1="180" y1="66" x2="180" y2="78"/>
+            <line x1="170" y1="78" x2="170" y2="90"/>
+            <line x1="190" y1="78" x2="190" y2="90"/>
+            <line x1="180" y1="90" x2="180" y2="102"/>
+            <line x1="170" y1="102" x2="170" y2="114"/>
+            <line x1="190" y1="102" x2="190" y2="114"/>
+            <line x1="180" y1="114" x2="180" y2="126"/>
+            <line x1="170" y1="126" x2="170" y2="138"/>
+            <line x1="190" y1="126" x2="190" y2="138"/>
+            <line x1="180" y1="138" x2="180" y2="150"/>
+            <line x1="170" y1="150" x2="170" y2="162"/>
+            <line x1="190" y1="150" x2="190" y2="162"/>
+            <line x1="180" y1="162" x2="180" y2="174"/>
+            <line x1="170" y1="174" x2="170" y2="186"/>
+            <line x1="190" y1="174" x2="190" y2="186"/>
+            <line x1="180" y1="186" x2="180" y2="198"/>
+            <line x1="170" y1="198" x2="170" y2="210"/>
+            <line x1="190" y1="198" x2="190" y2="210"/>
+            <line x1="180" y1="210" x2="180" y2="222"/>
+            <line x1="170" y1="222" x2="170" y2="234"/>
+            <line x1="190" y1="222" x2="190" y2="234"/>
+            <line x1="180" y1="234" x2="180" y2="246"/>
+            <line x1="170" y1="246" x2="170" y2="258"/>
+            <line x1="190" y1="246" x2="190" y2="258"/>
+            <line x1="180" y1="258" x2="180" y2="270"/>
+            <line x1="170" y1="270" x2="170" y2="282"/>
+            <line x1="190" y1="270" x2="190" y2="282"/>
+            <line x1="180" y1="282" x2="180" y2="296"/>
+          </g>
+          <!-- joist pockets left & right -->
+          <g>
+            <rect x="148" y="86" width="12" height="6" fill="#f3ece1"/>
+            <rect x="148" y="160" width="12" height="6" fill="#f3ece1"/>
+            <rect x="148" y="232" width="12" height="6" fill="#f3ece1"/>
+            <rect x="200" y="100" width="12" height="6" fill="#f3ece1"/>
+            <rect x="200" y="174" width="12" height="6" fill="#f3ece1"/>
+            <rect x="200" y="246" width="12" height="6" fill="#f3ece1"/>
+            <line x1="100" y1="89" x2="148" y2="89"/>
+            <line x1="100" y1="163" x2="148" y2="163"/>
+            <line x1="100" y1="235" x2="148" y2="235"/>
+            <line x1="212" y1="103" x2="260" y2="103"/>
+            <line x1="212" y1="177" x2="260" y2="177"/>
+            <line x1="212" y1="249" x2="260" y2="249"/>
+          </g>
+          <!-- floors -->
+          <line x1="100" y1="95" x2="148" y2="95"/>
+          <line x1="100" y1="169" x2="148" y2="169"/>
+          <line x1="100" y1="241" x2="148" y2="241"/>
+          <line x1="212" y1="109" x2="260" y2="109"/>
+          <line x1="212" y1="183" x2="260" y2="183"/>
+          <line x1="212" y1="255" x2="260" y2="255"/>
+          <!-- parapet at top -->
+          <rect x="156" y="14" width="48" height="8"/>
+          <!-- LOT LINE: dashed terracotta down the median -->
+          <line x1="180" y1="0" x2="180" y2="356" stroke="#b8442a" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <!-- labels -->
+          <g fill="#7d7972" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.5">
+            <text x="14" y="30">a</text>
+            <text x="14" y="70">b</text>
+            <text x="14" y="170">c</text>
+            <text x="14" y="240">d</text>
+            <text x="346" y="30" text-anchor="end">e</text>
+            <text x="346" y="350" text-anchor="end">f</text>
+          </g>
+          <g stroke="#7d7972" stroke-width="0.6">
+            <line x1="22" y1="32" x2="100" y2="32"/>
+            <line x1="22" y1="72" x2="148" y2="89"/>
+            <line x1="22" y1="172" x2="148" y2="163"/>
+            <line x1="22" y1="242" x2="100" y2="296"/>
+            <line x1="346" y1="32" x2="212" y2="20"/>
+            <line x1="346" y1="350" x2="180" y2="356"/>
+          </g>
+          <!-- accent block on parapet -->
+          <rect x="176" y="6" width="8" height="8" fill="#b8442a" stroke="none"/>
+        </svg>
+        <div class="cap">Fig. 02 — Party wall, section · <span style="color:var(--accent)">▮</span> lot line · a parapet · b joist pocket · c floor · d foundation · e cornice line · f earth</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── TIMELINE — how sharing went vertical ───────────── -->
+<section class="composed composed-timeline" id="timeline">
+  <div class="wrap">
+    <span class="eyebrow">Typology III — The Stack</span>
+    <h2>How sharing went <em>vertical.</em></h2>
+    <p style="max-width:62ch;color:var(--ink1)">The seam rotates ninety degrees. The wall becomes a floor. The neighbor is now overhead.</p>
+
+    <div class="timeline">
+      <div class="tl">
+        <div class="y">1830s</div>
+        <div class="e">The row house dominates Manhattan below 23rd Street — 20 ft wide, 100 ft deep, two party walls, a stoop. <em>The default New Yorker is a row dweller.</em></div>
+      </div>
+      <div class="tl">
+        <div class="y">1866</div>
+        <div class="e">First Tenement House Act passes — a minimum of light, air, and a window between rooms. Mostly unenforced.</div>
+      </div>
+      <div class="tl">
+        <div class="y">1879</div>
+        <div class="e">The "Old Law" Tenement House Act fixes max lot coverage at 65%. The compromise plan is the <em>dumbbell</em> — air shafts pinched into the middle of each side, mating to a neighbor's identical pinch.</div>
+      </div>
+      <div class="tl">
+        <div class="y">1901</div>
+        <div class="e">The "New Law" Tenement House Act mandates strict enforcement, 70% max coverage, a 12 ft rear yard, real windows, real plumbing. <em>The dumbbell dies.</em></div>
+      </div>
+      <div class="tl">
+        <div class="y">1920s</div>
+        <div class="e">The cooperative apartment spreads as a legal form: you own shares in a corporation that owns the building. Everyone shares a wall and a board.</div>
+      </div>
+      <div class="tl">
+        <div class="y">1961</div>
+        <div class="e">The Zoning Resolution privileges tower‑in‑park — set back, free‑standing, no party walls. The row house quietly becomes a preservation object.</div>
+      </div>
+      <div class="tl">
+        <div class="y">Today</div>
+        <div class="e">Townhouse as luxury good. Co‑op as middle‑class infrastructure. Air rights as commodity. <em>The seam is now traded.</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── LAW / PULL QUOTE ───────────── -->
+<section class="composed composed-law" id="law" style="background:var(--bg1)">
+  <div class="narrow">
+    <span class="eyebrow">Law</span>
+    <h2>On the litigation <em>of the seam.</em></h2>
+  </div>
+  <div class="wrap">
+    <div class="law-grid">
+      <div class="img" aria-label="Lot line window detail">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" stroke="#1c1a17" fill="none" stroke-width="1">
+          <!-- masonry frame -->
+          <rect x="40" y="40" width="160" height="160"/>
+          <!-- brick coursing -->
+          <g stroke="#1c1a17" stroke-width="0.5">
+            <line x1="40" y1="56" x2="200" y2="56"/>
+            <line x1="40" y1="72" x2="200" y2="72"/>
+            <line x1="40" y1="184" x2="200" y2="184"/>
+            <line x1="40" y1="168" x2="200" y2="168"/>
+            <line x1="56" y1="40" x2="56" y2="56"/>
+            <line x1="184" y1="40" x2="184" y2="56"/>
+            <line x1="48" y1="56" x2="48" y2="72"/>
+            <line x1="192" y1="56" x2="192" y2="72"/>
+            <line x1="56" y1="168" x2="56" y2="184"/>
+            <line x1="184" y1="168" x2="184" y2="184"/>
+            <line x1="48" y1="184" x2="48" y2="200"/>
+            <line x1="192" y1="184" x2="192" y2="200"/>
+          </g>
+          <!-- window -->
+          <rect x="84" y="84" width="72" height="92" fill="#f3ece1"/>
+          <line x1="120" y1="84" x2="120" y2="176"/>
+          <line x1="84" y1="130" x2="156" y2="130"/>
+          <!-- lot line dashed -->
+          <line x1="120" y1="20" x2="120" y2="220" stroke="#b8442a" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <!-- callout -->
+          <rect x="180" y="100" width="8" height="8" fill="#b8442a" stroke="none"/>
+          <line x1="184" y1="108" x2="170" y2="130" stroke="#b8442a" stroke-width="0.7"/>
+          <text x="184" y="120" font-family="JetBrains Mono, monospace" font-size="9" fill="#7d7972">lot line</text>
+        </svg>
+      </div>
+      <div>
+        <blockquote>The party wall is the only object in the city that two strangers <em>own together</em>, whether they like it or not.</blockquote>
+        <cite>— On Lot Line Windows · Editor's note</cite>
+        <p style="margin-top:32px;color:var(--ink1);max-width:54ch">A lot line window is the architectural equivalent of a handshake you regret. It exists because, at the moment of construction, the adjacent lot was empty. The day your neighbor decides to build, your window is bricked closed. It was never yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── STATS ───────────── -->
+<section class="composed composed-stat" id="numbers">
+  <div class="wrap">
+    <span class="eyebrow">The City as Nucleus</span>
+    <h2>Closeness, in <em>numbers.</em></h2>
+    <p style="max-width:60ch">Cities are where strangers agree to share masonry. The figures below describe what that agreement looks like, dimensionally.</p>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <span class="v">≈<em>20</em> ft</span>
+        <span class="l">Standard NYC row lot width</span>
+        <p class="n">A row house was a 20×100 strip of Manhattan, repeated until the block was full. Two of its four walls are not yours.</p>
+      </div>
+      <div class="stat">
+        <span class="v"><em>2</em></span>
+        <span class="l">Party walls per row house</span>
+        <p class="n">Left and right. Owned in common with two different families, possibly two different centuries.</p>
+      </div>
+      <div class="stat">
+        <span class="v">≈ <em>0</em></span>
+        <span class="l">Feet between you and your neighbor</span>
+        <p class="n">The whisper through plaster. The cough through brick. The smell of someone else's dinner. Atomic proximity, drawn in code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── CTA ───────────── -->
+<section class="composed composed-cta" id="contribute">
+  <div class="wrap">
+    <span class="eyebrow">Field Guide</span>
+    <div class="cta-row">
+      <div class="left">
+        <h2>Keep scrolling, keep <em>sharing a wall.</em></h2>
+        <p>An ongoing field guide. New typologies added as drawn — back‑to‑backs, courtyard blocks, mews, hofs, lilong, two‑flats. If your favorite attached form is missing, submit it.</p>
+      </div>
+      <div class="right">
+        <a href="mailto:hello@partywall.studio?subject=Submit a typology" class="btn btn-primary">Submit a typology</a>
+        <a href="#premise" class="btn btn-secondary">Restart the scroll ↑</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div class="made">An infographic essay · drawn for <b>@marmo</b> · 2026‑05‑18</div>
+    <div class="links">
+      <a href="#premise">Premise</a>
+      <a href="#typologies">Typology</a>
+      <a href="#law">Law</a>
+      <a href="#timeline">Timeline</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#6e6a62;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+<script>
+// Reveal-on-scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.08});
+document.querySelectorAll('section.composed').forEach(s=>{ s.classList.add('reveal'); io.observe(s); });
+</script>
+
+</body>
+</html>
